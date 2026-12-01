@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Joke Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="card">
+    <!-- Left line with three dots, as in the Figma post -->
+    <div class="rail" aria-hidden="true"><span></span><span></span><span></span></div>
+
+    <!-- Logo and student name in the top-right corner -->
+    <div class="author">
+      <img src="assets/logo.png" alt="Ala-Too International University seal">
+      <span>Malikov Azimbek</span>
+    </div>
+
+    <section class="content">
+      <h1 class="visually-hidden">Joke Generator</h1>
+      <div class="mark" aria-hidden="true">&ldquo;</div>
+
+      <div id="joke" class="joke" aria-live="polite">
+        <p id="setup" class="setup"></p>
+        <p id="punchline" class="punchline"></p>
+        <div id="loader" class="loader" role="status">
+          <span></span><span></span><span></span>
+          <b class="visually-hidden">Loading joke…</b>
+        </div>
+        <div id="error" class="error" role="alert" hidden>
+          <p id="error-text"></p>
+          <button id="retry-btn" class="btn" type="button">Try again</button>
+        </div>
+      </div>
+
+      <footer class="foot">
+        <div class="actions">
+          <!-- Icon buttons: the text in aria-label/title is for screen readers and tooltips -->
+          <button id="back-btn" class="icon-btn" type="button" aria-label="Previous joke" title="Previous joke">
+            <svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          </button>
+          <button id="generate-btn" class="icon-btn icon-main" type="button" aria-label="Refresh joke" title="Refresh joke">
+            <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          </button>
+          <button id="like-btn" class="icon-btn" type="button" aria-label="Like joke" title="Like joke">
+            <svg viewBox="0 0 24 24"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+          </button>
+          <button id="dislike-btn" class="icon-btn" type="button" aria-label="Dislike joke" title="Dislike joke">
+            <svg viewBox="0 0 24 24"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg>
+          </button>
+          <button id="copy-btn" class="icon-btn" type="button" aria-label="Copy joke" title="Copy joke">
+            <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+          <button id="share-btn" class="icon-btn" type="button" aria-label="Share joke" title="Share joke">
+            <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          </button>
+        </div>
+        <span id="category" class="category"></span>
+      </footer>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="js/script.js"></script>
+</body>
+</html>

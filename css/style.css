@@ -1,0 +1,231 @@
+/* Цвета из Figma */
+body {
+  margin: 0;
+  padding: 20px;
+  min-height: 100vh;
+  background: #1e1e1e;
+  color: #babaff;
+  font-family: "DM Sans", Arial, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.visually-hidden {
+  position: absolute;
+  left: -9999px;
+}
+
+/* Карточка */
+.card {
+  display: flex;
+  width: 100%;
+  max-width: 940px;
+  min-height: 490px;
+  background: #392121;
+  position: relative;
+}
+
+/* Левая линия с точками */
+.rail {
+  width: 58px;
+  border-right: 2px solid #babaff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 0;
+  box-sizing: border-box;
+}
+.rail span {
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: #babaff;
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 40px;
+}
+
+.mark {
+  font-size: 120px;
+  height: 70px;
+  line-height: 0.8;
+}
+
+.joke {
+  margin-top: auto;
+  margin-bottom: 20px;
+}
+.setup {
+  font-size: 44px;
+  font-weight: 300;
+  margin: 0;
+}
+.punchline {
+  font-size: 44px;
+  font-weight: 400;
+  margin: 14px 0 0 0;
+}
+
+/* Точки загрузки */
+.loader {
+  display: none;
+  gap: 10px;
+}
+.loader span {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #babaff;
+  animation: blink 1s infinite;
+}
+.loader span:nth-child(2) { animation-delay: 0.2s; }
+.loader span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes blink {
+  0% { opacity: 0.2; }
+  50% { opacity: 1; }
+  100% { opacity: 0.2; }
+}
+
+.error p {
+  font-size: 22px;
+}
+
+/* Логотип и имя в правом верхнем углу */
+.author {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+  font-weight: 500;
+}
+.author img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+
+/* Низ карточки */
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: space-between;
+  align-items: center;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.category {
+  font-size: 18px;
+  text-transform: uppercase;
+}
+
+/* Кнопки */
+.btn {
+  font-size: 15px;
+  font-family: inherit;
+  color: #babaff;
+  background: transparent;
+  border: 2px solid #babaff;
+  border-radius: 30px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.btn:hover {
+  background: #babaff;
+  color: #392121;
+}
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Круглые кнопки с иконками */
+.icon-btn {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: #babaff;
+  background: transparent;
+  border: 2px solid #babaff;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.icon-btn svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.icon-btn:hover {
+  background: #babaff;
+  color: #392121;
+}
+.icon-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.icon-btn:disabled:hover {
+  background: transparent;
+  color: #babaff;
+}
+/* Кнопка refresh закрашена, активный лайк/дизлайк тоже */
+.icon-main,
+.icon-btn.active {
+  background: #babaff;
+  color: #392121;
+}
+.icon-btn.active svg {
+  fill: #392121;
+}
+
+/* Уведомление Copied! */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #babaff;
+  color: #392121;
+  padding: 12px 22px;
+  border-radius: 30px;
+  opacity: 0;
+  transition: 0.3s;
+}
+.toast.show {
+  opacity: 1;
+}
+
+/* Телефон */
+@media (max-width: 640px) {
+  body { padding: 0; }
+  .card { min-height: 100vh; }
+  .rail { width: 40px; }
+  .rail span { width: 14px; height: 14px; }
+  .content { padding: 24px 18px; }
+  .mark { font-size: 90px; height: 52px; }
+  .author { top: 12px; right: 14px; gap: 8px; font-size: 13px; }
+  .author img { width: 40px; height: 40px; }
+  .setup, .punchline { font-size: 28px; }
+  .actions { width: 100%; justify-content: space-between; }
+}
