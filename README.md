@@ -39,8 +39,8 @@ Download or clone the repository and open `index.html` in a browser. For the Cli
 _Add screenshots here: `assets/screenshot-desktop.png`, `assets/screenshot-mobile.png`._
 
 ## Deployment
-Live site: **[ADD GITHUB PAGES LINK AFTER PUBLISHING]**
-Repository: **[ADD GITHUB REPOSITORY LINK]**
+Live site: https://azmsgit.github.io/JokeGeneratorWithApiProject/
+Repository: https://github.com/AZMSGIT/JokeGeneratorWithApiProject
 
 ## Author
-Malikov Azimbek, group [GROUP NUMBER], Ala-Too International University.
+Malikov Azimbek, group CSC 25, Ala-Too International University.
