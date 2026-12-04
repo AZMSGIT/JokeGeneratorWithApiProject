@@ -1,14 +1,13 @@
 /* Цвета из Figma */
 body {
   margin: 0;
-  padding: 20px;
+  padding: 0;
   min-height: 100vh;
   background: #1e1e1e;
   color: #babaff;
   font-family: "DM Sans", Arial, sans-serif;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  align-items: stretch;
   box-sizing: border-box;
 }
 
@@ -21,8 +20,7 @@ body {
 .card {
   display: flex;
   width: 100%;
-  max-width: 940px;
-  min-height: 490px;
+  min-height: 100vh;
   background: #392121;
   position: relative;
 }
@@ -49,7 +47,7 @@ body {
   flex: 1;
   display: flex;
   flex-direction: column;
-  padding: 40px;
+  padding: 40px 60px;
 }
 
 .mark {
@@ -63,12 +61,12 @@ body {
   margin-bottom: 20px;
 }
 .setup {
-  font-size: 44px;
+  font-size: 52px;
   font-weight: 300;
   margin: 0;
 }
 .punchline {
-  font-size: 44px;
+  font-size: 52px;
   font-weight: 400;
   margin: 14px 0 0 0;
 }
@@ -101,7 +99,7 @@ body {
 .author {
   position: absolute;
   top: 20px;
-  right: 24px;
+  right: 60px;
   display: flex;
   align-items: center;
   gap: 12px;
