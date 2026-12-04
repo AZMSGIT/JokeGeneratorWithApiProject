@@ -214,6 +214,121 @@ body {
   opacity: 1;
 }
 
+
+/* Жанры */
+.genres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.chip {
+  font-family: inherit;
+  font-size: 14px;
+  color: #babaff;
+  background: transparent;
+  border: 2px solid #babaff;
+  border-radius: 30px;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.chip:hover,
+.chip.active {
+  background: #babaff;
+  color: #392121;
+}
+
+/* Счётчик избранного на кнопке */
+.icon-btn {
+  position: relative;
+}
+.badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  border: 2px solid #392121;
+  background: #babaff;
+  color: #392121;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Окно избранного */
+.panel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(30, 30, 30, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+.panel[hidden] {
+  display: none;
+}
+.panel-box {
+  width: 100%;
+  max-width: 640px;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #392121;
+  border: 2px solid #babaff;
+  padding: 24px;
+  box-sizing: border-box;
+}
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.panel-head h2 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 400;
+}
+.fav-list {
+  overflow-y: auto;
+  margin: 16px 0;
+}
+.fav-item {
+  border-top: 1px solid #babaff;
+  padding: 14px 0;
+}
+.fav-item p {
+  margin: 0 0 4px 0;
+  font-size: 18px;
+}
+.fav-item .btn {
+  margin-top: 8px;
+  padding: 5px 14px;
+  font-size: 13px;
+}
+.fav-empty {
+  font-size: 16px;
+}
+.panel-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
 /* Телефон */
 @media (max-width: 640px) {
   body { padding: 0; }
@@ -226,4 +341,7 @@ body {
   .author img { width: 40px; height: 40px; }
   .setup, .punchline { font-size: 28px; }
   .actions { width: 100%; justify-content: space-between; }
+  .icon-btn { width: 40px; height: 40px; }
+  .icon-btn svg { width: 20px; height: 20px; }
+  .chip { font-size: 13px; padding: 5px 11px; }
 }

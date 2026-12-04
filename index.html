@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/png" href="emotion.png">
 </head>
 <body>
   <main class="card">
@@ -23,6 +24,15 @@
     <section class="content">
       <h1 class="visually-hidden">Joke Generator</h1>
       <div class="mark" aria-hidden="true">&ldquo;</div>
+
+      <!-- Genre filter -->
+      <div class="genres" role="group" aria-label="Joke genre">
+        <button class="chip active" type="button" data-genre="all">All</button>
+        <button class="chip" type="button" data-genre="general">General</button>
+        <button class="chip" type="button" data-genre="programming">Programming</button>
+        <button class="chip" type="button" data-genre="dad">Dad</button>
+        <button class="chip" type="button" data-genre="knock-knock">Knock-knock</button>
+      </div>
 
       <div id="joke" class="joke" aria-live="polite">
         <p id="setup" class="setup"></p>
@@ -49,7 +59,7 @@
           <button id="like-btn" class="icon-btn" type="button" aria-label="Like joke" title="Like joke">
             <svg viewBox="0 0 24 24"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
           </button>
-          <button id="dislike-btn" class="icon-btn" type="button" aria-label="Dislike joke" title="Dislike joke">
+          <button id="dislike-btn" class="icon-btn" type="button" aria-label="Dislike and hide joke" title="Dislike and hide joke">
             <svg viewBox="0 0 24 24"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg>
           </button>
           <button id="copy-btn" class="icon-btn" type="button" aria-label="Copy joke" title="Copy joke">
@@ -58,11 +68,33 @@
           <button id="share-btn" class="icon-btn" type="button" aria-label="Share joke" title="Share joke">
             <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
           </button>
+          <button id="favorites-btn" class="icon-btn" type="button" aria-label="Favorite jokes" title="Favorite jokes">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <span id="fav-count" class="badge">0</span>
+          </button>
         </div>
         <span id="category" class="category"></span>
       </footer>
     </section>
   </main>
+
+  <!-- Favorites panel -->
+  <div id="fav-panel" class="panel" hidden>
+    <div class="panel-box" role="dialog" aria-label="Favorite jokes">
+      <div class="panel-head">
+        <h2>Favorite jokes</h2>
+        <button id="fav-close" class="icon-btn" type="button" aria-label="Close" title="Close">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="fav-list" class="fav-list"></div>
+      <p id="fav-empty" class="fav-empty">No favorites yet. Press the like button to add a joke.</p>
+      <div class="panel-foot">
+        <span id="hidden-count"></span>
+        <button id="unhide-btn" class="btn" type="button">Show hidden jokes again</button>
+      </div>
+    </div>
+  </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="js/script.js"></script>
